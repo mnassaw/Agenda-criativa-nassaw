@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planner Social Media</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">SM</div>
+        <div class="brandText">
+          <strong>Planner</strong>
+          <span>Social Media + Influencer</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="navBtn active" data-tab="dashboard">Dashboard</button>
+        <button class="navBtn" data-tab="rotina">Rotina</button>
+        <button class="navBtn" data-tab="visitas">Visitas</button>
+        <button class="navBtn" data-tab="servicos">Serviços</button>
+        <button class="navBtn" data-tab="inspiracao">Inspiração</button>
+      </nav>
+
+      <div class="sidebarFooter">
+        <div class="miniCard">
+          <p class="miniTitle">Frase do dia</p>
+          <p id="motivation" class="miniText">Carregando...</p>
+        </div>
+        <p class="hint">Dica: tudo fica salvo no seu navegador.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="subtitle">Organização prática, visual moderno, rotina no controle.</p>
+        </div>
+
+        <div class="topActions">
+          <button id="btnExport" class="btn ghost">Exportar</button>
+          <button id="btnClear" class="btn danger">Limpar</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="tab active" id="tab-dashboard">
+        <div class="grid2">
+          <div class="card">
+            <div class="cardHead">
+              <h2>📌 Hoje</h2>
+              <span class="pill" id="todayPill">—</span>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <p class="statLabel">Tarefas</p>
+                <p class="statValue" id="statTasks">0</p>
+              </div>
+              <div class="stat">
+                <p class="statLabel">Concluídas</p>
+                <p class="statValue" id="statDone">0</p>
+              </div>
+              <div class="stat">
+                <p class="statLabel">Visitas</p>
+                <p class="statValue" id="statVisits">0</p>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="quickAdd">
+              <h3>Adicionar tarefa rápida</h3>
+              <form id="quickTaskForm" class="formRow">
+                <input id="qEmpresa" class="input" placeholder="Empresa (ex: Loja X)" maxlength="40" />
+                <input id="qTitulo" class="input" placeholder="Tarefa (ex: roteiro Reels)" maxlength="60" />
+                <select id="qDia" class="input">
+                  <option value="Segunda">Segunda</option>
+                  <option value="Terça">Terça</option>
+                  <option value="Quarta">Quarta</option>
+                  <option value="Quinta">Quinta</option>
+                  <option value="Sexta">Sexta</option>
+                </select>
+                <button class="btn">Adicionar</button>
+              </form>
+              <p class="micro">Você pode marcar como feito na aba <strong>Rotina</strong>.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardHead">
+              <h2>😂 Humor para inspirar</h2>
+              <span class="pill">Atualiza sozinho</span>
+            </div>
+            <p class="muted">Uma curadoria leve pra destravar criatividade (sem sair do foco).</p>
+
+            <div class="videoGrid" id="videoGrid">
+              <!-- preenchido via JS -->
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="rowBetween">
+              <p class="muted">Quer trocar a seleção?</p>
+              <button id="btnRefreshVideos" class="btn ghost">Trocar vídeos</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROTINA -->
+      <section class="tab" id="tab-rotina">
+        <div class="card">
+          <div class="cardHead">
+            <h2>📅 Rotina de Empresas</h2>
+            <span class="pill">Seg–Sex</span>
+          </div>
+
+          <form id="taskForm" class="gridForm">
+            <input id="empresa" class="input" placeholder="Empresa (ex: Clínica Y)" maxlength="40" />
+            <input id="titulo" class="input" placeholder="O que fazer? (ex: 3 stories + 1 reels)" maxlength="80" />
+            <select id="dia" class="input">
+              <option value="Segunda">Segunda</option>
+              <option value="Terça">Terça</option>
+              <option value="Quarta">Quarta</option>
+              <option value="Quinta">Quinta</option>
+              <option value="Sexta">Sexta</option>
+            </select>
+            <select id="prioridade" class="input">
+              <option value="Normal">Prioridade: Normal</option>
+              <option value="Alta">Prioridade: Alta</option>
+              <option value="Baixa">Prioridade: Baixa</option>
+            </select>
+            <button class="btn">Adicionar</button>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="filters">
+            <input id="searchTasks" class="input" placeholder="Buscar por empresa ou tarefa..." />
+            <select id="filterDia" class="input">
+              <option value="Todos">Todos os dias</option>
+              <option value="Segunda">Segunda</option>
+              <option value="Terça">Terça</option>
+              <option value="Quarta">Quarta</option>
+              <option value="Quinta">Quinta</option>
+              <option value="Sexta">Sexta</option>
+            </select>
+            <select id="filterStatus" class="input">
+              <option value="Todos">Todos</option>
+              <option value="Pendente">Pendentes</option>
+              <option value="Feito">Feitos</option>
+            </select>
+          </div>
+
+          <div class="tableWrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Dia</th>
+                  <th>Empresa</th>
+                  <th>Tarefa</th>
+                  <th>Prioridade</th>
+                  <th>Status</th>
+                  <th class="right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tasksTbody">
+                <!-- preenchido via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISITAS -->
+      <section class="tab" id="tab-visitas">
+        <div class="card">
+          <div class="cardHead">
+            <h2>📍 Organizador de Visitas (Influencer)</h2>
+            <span class="pill">Agenda rápida</span>
+          </div>
+
+          <form id="visitForm" class="gridForm">
+            <input id="marca" class="input" placeholder="Marca / Cliente" maxlength="50" />
+            <input id="local" class="input" placeholder="Local (ex: Shopping / Loja / Evento)" maxlength="60" />
+            <input id="data" class="input" type="date" />
+            <input id="hora" class="input" type="time" />
+            <button class="btn">Adicionar visita</button>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="tableWrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Quando</th>
+                  <th>Marca</th>
+                  <th>Local</th>
+                  <th>Status</th>
+                  <th class="right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="visitsTbody">
+                <!-- preenchido via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICOS -->
+      <section class="tab" id="tab-servicos">
+        <div class="grid2">
+          <div class="card">
+            <div class="cardHead">
+              <h2>🧩 Serviços do Social Media</h2>
+              <span class="pill">Checklist</span>
+            </div>
+
+            <ul class="checklist" id="servicesList">
+              <!-- preenchido via JS -->
+            </ul>
+
+            <div class="divider"></div>
+            <form id="serviceForm" class="formRow">
+              <input id="serviceInput" class="input" placeholder="Adicionar serviço (ex: revisar calendário)" maxlength="70" />
+              <button class="btn">Adicionar</button>
+            </form>
+            <p class="micro">Dica: deixe seus processos padrão aqui e repita toda semana.</p>
+          </div>
+
+          <div class="card">
+            <div class="cardHead">
+              <h2>⚡ Rotina prática (modelo)</h2>
+              <span class="pill">Base</span>
+            </div>
+
+            <div class="routineModel">
+              <div class="modelDay">
+                <h3>Segunda</h3>
+                <p>Planejamento + calendário + prioridades</p>
+              </div>
+              <div class="modelDay">
+                <h3>Terça</h3>
+                <p>Captação / gravações + banco de ideias</p>
+              </div>
+              <div class="modelDay">
+                <h3>Quarta</h3>
+                <p>Edição + revisão + agendamentos</p>
+              </div>
+              <div class="modelDay">
+                <h3>Quinta</h3>
+                <p>Tráfego / otimização + testes de criativo</p>
+              </div>
+              <div class="modelDay">
+                <h3>Sexta</h3>
+                <p>Relatório + métricas + ajustes da próxima semana</p>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <p class="muted">Use isso como base e ajuste conforme seus clientes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSPIRACAO -->
+      <section class="tab" id="tab-inspiracao">
+        <div class="card">
+          <div class="cardHead">
+            <h2>✨ Inspiração</h2>
+            <span class="pill">Foco + humor</span>
+          </div>
+
+          <div class="quoteBox">
+            <p class="quote" id="bigQuote">“Carregando...”</p>
+            <button id="btnNewQuote" class="btn ghost">Nova frase</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3 class="sectionTitle">Sugestões de humor</h3>
+          <p class="muted">Uma seleção fixa que você pode trocar (sem depender de login/API).</p>
+
+          <div class="videoGrid" id="videoGrid2">
+            <!-- preenchido via JS -->
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>🖤💜 Feito para acelerar sua rotina — sem enrolação.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
